@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOTAM Web App Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .features-container {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      width: 100%;
+      margin-top: 42px;
+      align-items: center;
+    }
+    .features-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+
+    .feature-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #222;
+      border-radius: 18px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.24rem;
+      min-width: 162px;
+      min-height: 82px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 0 18px #1119, 0 2px 17px 1px #ff6f611c;
+      transition: background 0.21s, color 0.21s, transform 0.13s, box-shadow 0.13s;
+      border: 4px solid transparent;
+      outline: none;
+    }
+    .feature-btn:hover, .feature-btn:focus {
+      background: #181818;
+      color: #fff;
+      transform: scale(1.07);
+      border: 4px solid #ff6f61;
+      box-shadow: 0 0 22px 2px #ff6f618c, 0 2px 23px 4px #18181842;
+    }
+
+    .info-box ol {
+      margin-top: 1.3rem;
+      padding-left: 1.2rem;
+      font-size: 1.07rem;
+      color: #ececec;
+    }
+    .info-box li {
+      margin-bottom: 0.7rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="userProfile" style="display: none;">
+    <span id="userName"></span>
+    <img id="userAvatar" src="" alt="avatar" />
+  </div>
+  <button id="logoutBtn" class="logout-btn">Logout</button>
+
+  <div class="frame">
+    <div class="central-window">
+      <h1>NOTAM Web App Portal</h1>
+      <div class="marquee-container">
+        <span class="marquee-text">
+          NOTAMs deliver critical safety info for airmen. Instantly search, decode, filter, map, and bookmark NOTAMs for your airport or region!
+        </span>
+      </div>
+
+      <div class="features-container">
+        <!-- First row: 5 buttons -->
+        <div class="features-row">
+          <a href="search.html" class="feature-btn">Search</a>
+          <a href="viewer.html" class="feature-btn">Viewer</a>
+          <a href="filter.html" class="feature-btn">Filter</a>
+          <a href="map.html" class="feature-btn">Map</a>
+          <a href="bookmarks.html" class="feature-btn">Bookmarks</a>
+        </div>
+        <!-- Second row: 5 buttons -->
+        <div class="features-row">
+          <a href="real-time.html" class="feature-btn">Real-time Updates</a>
+          <a href="export.html" class="feature-btn">Export Data</a>
+          <a href="historical.html" class="feature-btn">Historical NOTAMs</a>
+          <a href="api-access.html" class="feature-btn">API Access</a>
+          <a href="help.html" class="feature-btn">Help & Support</a>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h2>Features Overview</h2>
+        <ol>
+          <li>NOTAM search by airport code (ICAO/IATA).</li>
+          <li>Decode NOTAMs into plain language for easier reading.</li>
+          <li>Category-based filtering (runway, airspace, navaids, weather).</li>
+          <li>Interactive map for airports and airspaces.</li>
+          <li>Bookmark and manage important NOTAMs for quick reference.</li>
+          <li>Real-time updates with frequent NOTAM refreshes.</li>
+          <li>Export NOTAM data in various formats for reports.</li>
+          <li>View historical NOTAM records for research/compliance.</li>
+          <li>API access for custom integration and automation.</li>
+          <li>Integrated help and support for platform users.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <script>
+   const firebaseConfig = {
+    apiKey: "AIzaSyCaVEU9exjLv1-1tD74eQ50HF3hCblpLyM",
+    authDomain: "notam-webportal.firebaseapp.com",
+    projectId: "notam-webportal",
+    storageBucket: "notam-webportal.firebasestorage.app",
+    messagingSenderId: "181294230081",
+    appId: "1:181294230081:web:dd84013eac7fa58c38f4c0",
+    measurementId: "G-61MBSM25XZ" 
+  };
+    firebase.initializeApp(firebaseConfig);
+    firebase.auth().onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('userName').textContent = user.displayName || user.email;
+        document.getElementById('userAvatar').src = user.photoURL || 'https://www.gravatar.com/avatar/?d=mp';
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      firebase.auth().signOut().then(() => {
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html>

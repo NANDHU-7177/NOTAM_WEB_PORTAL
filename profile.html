@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>User Profile - Premium Features</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .premium-badge {
+    background-color: gold;
+    color: black;
+    padding: 5px 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-left: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="central-window">
+    <button class="back-btn" onclick="window.history.back()">Back</button>
+    <h1>User Profile</h1>
+
+    <div>
+      <img id="userAvatar" src="" alt="Avatar" style="width: 80px; height: 80px; border-radius: 50%;"/>
+      <h2 id="userName" style="display:inline-block; margin-left: 10px;"></h2>
+      <span id="premiumBadge" class="premium-badge" style="display:none;">Premium</span>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <h3>Profile Information</h3>
+      <p><b>Email:</b> <span id="userEmail"></span></p>
+      <p><b>Pilot License:</b> <span id="pilotLicense"></span></p>
+    </div>
+
+    <div>
+      <h3>Subscription</h3>
+      <p id="subscriptionStatus"></p>
+      <button id="upgradeBtn">Upgrade to Premium</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="profile.js"></script>
+</body>
+</html>

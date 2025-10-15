@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download NOTAM Data</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="frame">
+    <div class="central-window">
+      <button class="back-btn" onclick="window.location='index.html'">Back to Home</button>
+      <h1>Export NOTAM Data</h1>
+      <p>Select NOTAMs and export as CSV or PDF files.</p>
+      <button id="exportCSVBtn" class="bookmark-btn">Export as CSV</button>
+      <button id="exportPDFBtn" class="bookmark-btn">Export as PDF</button>
+      <div id="exportStatus" style="margin-top:10px; color: #ccc;"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap");
+
+body {
+  background: #777;
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Main center frame for every page */
+.frame {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #777;
+}
+
+.central-window {
+  width: 90vw;
+  height: 80vh;
+  max-width: 1300px;
+  max-height: 800px;
+  min-width: 420px;
+  min-height: 400px;
+  background: #181818;
+  border-radius: 32px;
+  box-shadow: 0 0 38px 7px #1118;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2.25rem 2.2rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .central-window {
+    width: 97vw;
+    height: auto;
+    min-width: 91vw;
+    padding: 1.4rem 2vw;
+  }
+}
+
+h1 {
+  text-align: center;
+  color: #ff6f61;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
+}
+
+/* Modern CSS animation for marquee */
+.marquee-container {
+  background: #ff6f61;
+  color: #fff;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 1.18rem;
+  width: 98%;
+  margin-bottom: 1.2rem;
+  padding: 0.68rem 0.5rem;
+  border: 4px solid #a03a2e;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 14s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  justify-content: center;
+  margin: 0 0 1.2rem 0;
+  padding: 0;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.12rem;
+  background: #222;
+  border-radius: 16px;
+  box-shadow: 0 0 9px #111a;
+  padding: 15px 30px;
+  min-width: 140px;
+  text-align: center;
+  display: inline-block;
+  transition: background 0.25s, color 0.25s, transform 0.15s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: #ff6f61;
+  color: #fff;
+  transform: scale(1.09);
+}
+
+.back-btn {
+  color: #fff;
+  background: #333;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  margin: 0 auto 1.35rem auto;
+  padding: 12px 44px;
+  font-size: 1.15rem;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+  transition: background 0.22s, transform 0.13s;
+}
+
+.back-btn:hover {
+  background: #ff6f61;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+h2 {
+  color: #ff6f61;
+  font-size: 1.33rem;
+  margin-bottom: 1.18rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Large filter dropdown style */
+#categoryFilter,
+#mapAirport {
+  width: 350px;
+  max-width: 98%;
+  padding: 13px 16px;
+  font-size: 1.18rem;
+  border-radius: 13px;
+  border: none;
+  background-color: #444;
+  color: #fff;
+  margin: 1.2rem 1.3rem;
+  display: block;
+}
+
+.info-box,
+.plain-result,
+.notam-list {
+  background: #151515;
+  border-radius: 14px;
+  color: #ccc;
+  padding: 1.08rem 1.13rem 0.85rem 1.13rem;
+  margin-bottom: 1.2rem;
+  width: 98%;
+  box-sizing: border-box;
+  text-align: left;
+  max-height: 57vh;
+  overflow-y: auto;
+}
+
+.info-box h2 {
+  color: #ff6f61;
+  font-size: 1.33rem;
+  margin-bottom: 1.18rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.info-box ol {
+  padding-left: 1rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.info-box li {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.notam-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.notam-list li {
+  background: #222;
+  padding: 0.95rem 1.02rem;
+  border-radius: 9px;
+  margin-bottom: 0.92rem;
+  font-size: 1.09rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.notam-code {
+  font-weight: 700;
+  color: #ff6f61;
+}
+
+.notam-type {
+  font-style: italic;
+  color: #fcb3a9;
+  margin-left: 0.64rem;
+}
+
+.bookmark-btn {
+  margin-top: 0.48rem;
+  align-self: flex-start;
+  background: #ff6f61;
+  border: none;
+  color: white;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-size: 1.06rem;
+  cursor: pointer;
+  transition: background 0.17s, transform 0.11s;
+}
+
+.bookmark-btn:disabled {
+  background: #555;
+  cursor: default;
+}
+
+.bookmark-btn:hover:not(:disabled) {
+  background: #e55b49;
+}
+
+/* Map container */
+#map {
+  width: 98%;
+  height: 340px;
+  border-radius: 12px;
+  margin: 0 auto 1.05rem auto;
+  box-shadow: 0 0 17px #0008;
+  background: #222;
+}
+
+.loading {
+  color: #ff6f61;
+  text-align: center;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.error {
+  color: #ff3b2f;
+  text-align: center;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.logout-btn {
+  background: #ff6f61;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: fixed; /* fixed position on top-right */
+  top: 20px;
+  right: 20px;
+  box-shadow: 0 0 10px #ff6f61aa;
+  transition: background 0.3s;
+  z-index: 1001;
+}
+
+.logout-btn:hover {
+  background: #e55b49;
+}
+
+/* User profile container */
+#userProfile {
+  position: fixed;
+  top: 20px;
+  right: 130px;
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1002; /* overlay above logout */
+}
+
+#userAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}

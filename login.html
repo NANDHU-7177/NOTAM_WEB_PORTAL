@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | NOTAM Portal</title>
+  <link rel="stylesheet" href="login.css" />
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCaVEU9exjLv1-1tD74eQ50HF3hCblpLyM",
+      authDomain: "notam-webportal.firebaseapp.com",
+      projectId: "notam-webportal"
+      // add other config values from Firebase
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+<body>
+  <div class="login-frame">
+    <div class="login-window">
+      <h2>Login to NOTAM Portal</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <div class="login-extra-controls">
+        <a href="#" id="showReset" class="reset-link">Forgot password?</a>
+        <a href="#" id="showRegister" class="reset-link">Register</a>
+      </div>
+      <form id="resetForm" style="display:none; margin-top:1.2rem;">
+        <button type="button" id="backToLoginFromReset" class="back-btn">← Back</button>
+        <input type="email" id="resetEmail" placeholder="Enter your email" required />
+        <button type="submit">Reset Password</button>
+      </form>
+      <form id="registerForm" style="display:none; margin-top:1.2rem;">
+        <button type="button" id="backToLoginFromRegister" class="back-btn">← Back</button>
+        <input type="text" id="regName" placeholder="Full Name" required />
+        <input type="email" id="regEmail" placeholder="Email" required />
+        <input type="password" id="regPassword" placeholder="Password" required minlength="6" />
+        <input type="text" id="regLicense" placeholder="Pilot License Number (optional)" />
+        <button type="submit">Register</button>
+      </form>
+      <div id="loginError"></div>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOTAM Filter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="frame">
+    <div class="central-window">
+      <button class="back-btn" onclick="window.history.back()">Back</button>
+      <h1>Filter NOTAMs</h1>
+      <form id="filterForm">
+        <input type="text" id="filterAirportInput" placeholder="ICAO code" list="icaoOptions" autocomplete="off" />
+        <datalist id="icaoOptions"></datalist>
+
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Runway">Runway</option>
+          <option value="Airspace">Airspace</option>
+          <option value="Equipment">Equipment</option>
+          <option value="Weather">Weather</option>
+        </select>
+
+        <label>From Date:</label>
+        <input type="date" id="dateFrom" />
+
+        <label>To Date:</label>
+        <input type="date" id="dateTo" />
+
+        <button type="submit" class="bookmark-btn">Apply Filters</button>
+      </form>
+
+      <ul id="filterList" class="notam-list"></ul>
+      <div id="filterDetails"></div>
+    </div>
+  </div>
+  <script src="filter.js"></script>
+</body>
+</html>

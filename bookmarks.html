@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookmarks</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .bookmark-btn {
+      margin: 8px 5px 15px 0;
+      padding: 8px 12px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bolder;
+      transition: background-color 0.25s ease;
+    }
+    .bookmark-btn:hover {
+      background-color: #0056b3;
+    }
+    ul.notam-list li {
+      border-bottom: 1px solid #ccc;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="central-window">
+      <button class="back-btn" onclick="window.history.back()">Back</button>
+      <h1>Your Bookmarked NOTAMs</h1>
+      <div>
+        <button id="sortByRiskBtn" class="bookmark-btn">Sort by Risk</button>
+        <button id="clearBookmarks" class="bookmark-btn" style="float:right;">Clear All</button>
+      </div>
+      <ul id="bookmarkList" class="notam-list"></ul>
+    </div>
+  </div>
+  <script src="bookmarks.js"></script>
+</body>
+</html>

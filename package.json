@@ -1,0 +1,31 @@
+{
+  "name": "biziliapp",
+  "version": "1.0.0",
+  "description": "NOTAM WEB PORTAL - The NOTAM Web App Portal is a comprehensive aviation safety information platform designed for airmen, aviation professionals, and airport authorities to quickly access, decode, and manage Notices to Airmen (NOTAMs).",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GANI-7177/notam-web-portal.git"
+  },
+  "keywords": [
+    "notam",
+    "aviation",
+    "airports",
+    "safety",
+    "airspace",
+    "flight",
+    "navigation",
+    "real-time",
+    "map",
+    "filter"
+  ],
+  "author": "Ganesh Koduru",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GANI-7177/notam-web-portal/issues"
+  },
+  "homepage": "https://github.com/GANI-7177/notam-web-portal#readme"
+}

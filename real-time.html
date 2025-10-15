@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-time NOTAM Updates</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .realtime-actions {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin: 20px 0 10px 0;
+    }
+    .feature-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #181818;
+      border-radius: 14px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      min-width: 140px;
+      min-height: 45px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 0 9px #1116;
+      transition: background 0.22s, color 0.22s, transform 0.12s;
+      border: none;
+      padding: 8px 26px;
+    }
+    .feature-btn:hover {
+      background: #ff6f61;
+      color: #fff;
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="central-window">
+      <button class="back-btn" onclick="window.history.back()">Back</button>
+      <h1>Real-time NOTAM Updates</h1>
+      <div class="realtime-actions">
+        <a href="notifications.html" class="feature-btn">Notifications</a>
+        <a href="profile.html" class="feature-btn">User Profile</a>
+      </div>
+      <input type="text" id="icaoInput" placeholder="Enter ICAO code" />
+      <button id="subscribeBtn">Subscribe</button>
+
+      <div id="realTimeInfo" style="margin-top: 15px; font-weight: bold; color: yellow;"></div>
+
+      <vas id="realTimeChart" style="width: 100%; max-width: 600px; height: 300px; margin-toptop: 20px;"></canvas>
+
+      <ul id="realTimeNotamList" class="notam-list" style="margin-top: 20px;"></ul>
+    </div>
+  </div>
+  <script src="real-time.js"></script>
+</body>
+</html>
